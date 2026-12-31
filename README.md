@@ -1,0 +1,96 @@
+# GeeFrontendWebApplication
+
+**Find a source** is a small, local preview for [ProjectGee.com](https://projectgee.com/rights/data-sources).
+Search four public B.C. records by name or number, narrow them to forms or legislation and open an official source.
+The published website has a larger library and a separate release process.
+
+[Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) · [Review a change](#4-review-a-change)
+
+## 1. Run locally
+
+Use Node.js 24 for development, Bash, Git and either `sha256sum` or `shasum`.
+The browser runs native HTML, CSS and JavaScript. There are no third-party runtime dependencies.
+
+```bash
+bash scripts/build.sh
+node scripts/serve.mjs
+```
+
+Open the loopback address printed by the server. Stop with Ctrl+C. The server loads only the seven built assets
+into memory. Restart it after rebuilding. The generated `dist` directory can be removed between runs.
+The [HTML](index.html) also contains all four source links without JavaScript.
+
+The [build](scripts/build.sh) reads two public modules at the Git revisions in [modules.lock](modules.lock).
+It checks their SHA-256 digests, syntax, search behaviour, guide decisions and compressed size.
+For offline work, put the two module checkouts next to this repository and use the following from this root.
+
+```bash
+GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh
+```
+
+Expect three passing search tests, five guide attempts and `Ready in dist/`.
+The offline build checks the same file digests. Local changes require an explicit lock review.
+Keep the lock and the tested code together. Never point the lock at a floating branch.
+
+## 2. Follow a lookup
+
+```mermaid
+flowchart TD
+    accTitle: Look up a source without sharing search text
+    accDescr: Only a deliberate link activation opens an external site. The optional guide stays local.
+    A["Four HTML links"] --> B["Search by name or number"]
+    A --> C["Ask for help choosing"]
+    C --> D{"Local Routing Logic"}
+    D -->|Several meanings| E["Choose one topic"]
+    E --> F["Review the topic"]
+    D -->|One source topic| F
+    D -->|Unclear or sensitive| G["Keep help visible"]
+    F -->|Confirm| B
+    F -->|Cancel| G
+    B --> H["Filter results"]
+    H -->|Open link| I["Official website"]
+```
+
+Enter **Form 7 and Section 25**. Both the hearing application guide and the legislation appear.
+Choose **Forms** to see just Form 7. Choose **All** to restore the pair. A search for **Form 25** cannot
+select Section 25. **Clear all** clears both inputs, pending choices and guide context, then focuses the search field.
+
+The optional topic guide handles **Form 7 or Form 11?** by asking which purpose the reader means.
+**Show sources** applies the approved topic to the local list. It never opens a document or submits a form.
+The site makes no model calls. General information cannot determine the reader’s individual circumstances.
+
+## 3. Where to make a change
+
+| Behaviour                      | Owner                                                                                                     | Boundary                                                  |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Source title and outbound link | [HTML catalogue](index.html)                                                                              | Render plain links before running scripts.                |
+| Reference matching             | [Search](src/search.mjs)                                                                                  | Match the record type with its number.                    |
+| Focus, filters and clearing    | [Page](src/page.mjs)                                                                                      | Keep search and topic fields independent.                 |
+| Topic choices                  | [Local guide](src/guide.mjs)                                                                              | Translate known IDs to fixed searches.                    |
+| Ambiguity, urgency and privacy | [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Return local topics and decisions.                        |
+| Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | Validate a single-use choice and count the first outcome. |
+
+**Data boundary.** The topic codes are local to this preview. Never send them to an application API.
+A topic edit revokes pending review. Page departure and 15 minutes of inactivity clear working state.
+Aggregate counters stay in page memory. Clearing cannot remove entries already stored in browser history.
+Opening a source deliberately contacts its host with referrer sharing disabled.
+
+## 4. Review a change
+
+Run `node --test test/search.test.mjs` for matching alone. Run the full build for the composed guide.
+For event handling and browser counter compatibility, follow the [cross-repository checks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/modules).
+The local tests use a simulated page. Before publishing, test the rendered page with a keyboard and screen reader,
+at narrow widths and 200% text, with scripts off and with a missing optional module.
+
+The initial build contains seven assets, 10,912 bytes in total when compressed separately with Node.js 24 gzip.
+The [size check](scripts/verify.mjs) enforces 16 KiB for this preview. That is an asset budget.
+Measure transfer size and input-to-paint times separately in an actual browser before release.
+
+| Symptom                       | First check                                          | Recovery                                                               |
+| ----------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| A result disappears           | Check the active filter and record type.             | Choose All, then try the exact number.                                 |
+| Topic suggestions are missing | Check the module digests and JavaScript MIME types.  | Rebuild with reviewed inputs. Keep source links available.             |
+| The build refuses an update   | Compare the changed module with the pinned revision. | Restore the reviewed lock and matching source, then rerun both suites. |
+
+Report issues here with a fictional phrase, expected source IDs and revision. Exclude personal details and browser histories.
+Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/standards).
