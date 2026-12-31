@@ -1,6 +1,6 @@
 # GeeFrontendWebApplication
 
-**Find a source** is a small, local preview for [ProjectGee.com](https://projectgee.com/rights/data-sources).
+**Find a source** is a local source finder for [ProjectGee.com](https://projectgee.com/rights/data-sources).
 Search four public B.C. records by name or number, narrow them to forms or legislation and open an official source.
 The published website has a larger library and a separate release process.
 
@@ -70,7 +70,7 @@ The site makes no model calls. General information cannot determine the readerâ€
 | Ambiguity, urgency and privacy | [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Return local topics and decisions.                        |
 | Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | Validate a single-use choice and count the first outcome. |
 
-**Data boundary.** The topic codes are local to this preview. Never send them to an application API.
+**Data boundary.** The topic codes are local to this source finder. Never send them to an application API.
 A topic edit revokes pending review. Page departure and 15 minutes of inactivity clear working state.
 Aggregate counters stay in page memory. Clearing cannot remove entries already stored in browser history.
 Opening a source deliberately contacts its host with referrer sharing disabled.
@@ -83,7 +83,7 @@ The local tests use a simulated page. Before publishing, test the rendered page 
 at narrow widths and 200% text, with scripts off and with a missing optional module.
 
 The initial build contains seven assets, 10,912 bytes in total when compressed separately with Node.js 24 gzip.
-The [size check](scripts/verify.mjs) enforces 16 KiB for this preview. That is an asset budget.
+The [size check](scripts/verify.mjs) enforces 16 KiB for this source finder. That is an asset budget.
 Measure transfer size and input-to-paint times separately in an actual browser before release.
 
 | Symptom                       | First check                                          | Recovery                                                               |
