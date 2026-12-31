@@ -35,7 +35,7 @@ For offline work, put the two module checkouts next to this repository and use t
 GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh
 ```
 
-Expect three passing search tests, five guide attempts and `Ready in dist/`.
+Expect three passing search tests, five baseline guide attempts, the guide regression checks and `Ready in dist/`.
 The offline build checks the same file digests. Local changes require an explicit lock review.
 Keep the lock and the tested code together. Never point the lock at a floating branch.
 
@@ -44,18 +44,18 @@ Keep the lock and the tested code together. Never point the lock at a floating b
 ```mermaid
 flowchart TD
     accTitle: Look up a source without sharing search text
-    accDescr: Only a deliberate link activation opens an external site. The optional guide stays local.
-    A["Four HTML links"] --> B["Search by name or number"]
-    A --> C["Ask for help choosing"]
-    C --> D{"Local Routing Logic"}
-    D -->|Several meanings| E["Choose one topic"]
-    E --> F["Review the topic"]
-    D -->|One source topic| F
-    D -->|Unclear or sensitive| G["Keep help visible"]
-    F -->|Confirm| B
+    accDescr: A local guide can clarify a topic, offer words to say or suggest a search. Only the reader can open a destination.
+    A["Four sources and help"] -->|Search| B["Filter this page"]
+    A -->|Ask| C{"Routing Logic"}
+    C -->|Ambiguous| D["Choose a topic or setting"]
+    C -->|Support| E["Offer words to say"]
+    D -->|Interpreter or company| E
+    C -->|Source| F{"Show sources?"}
+    D -->|Source chosen| F
+    C -->|Sensitive or unmatched| G["Keep help available"]
     F -->|Cancel| G
-    B --> H["Filter results"]
-    H -->|Open link| I["Official website"]
+    F -->|Confirm once| B
+    B -->|Open link| H["Official website"]
 ```
 
 Enter **Form 7 and Section 25**. Both the hearing application guide and the legislation appear.
@@ -65,6 +65,20 @@ select Section 25. **Clear all** clears both inputs, pending choices and guide c
 The optional topic guide handles **Form 7 or Form 11?** by asking which purpose the reader means.
 **Show sources** applies the approved topic to the local list. It never opens a document or submits a form.
 The site makes no model calls. General information cannot determine the reader’s individual circumstances.
+
+### What a reader can check
+
+| Try this in the topic guide | Expected behaviour |
+| --- | --- |
+| Ask **Form 7**, then click **Find a topic** again with the field empty | The original review stays open. **Show sources** still works once. |
+| Ask **Form 7 or Form 11?**, then cancel the choices | The clarification already counted as `ready`. Cancelling cannot change that outcome. |
+| Ask **An interpreter for my hearing or rights advice meeting?** | Pick a setting. Ask **Simpler** to keep that setting or **For my hearing** to switch to a hearing. |
+| Ask about an unrelated topic | The guide offers examples. Urgent guidance and **Find an advocate** stay available even with scripts off. |
+
+[The guide checks](scripts/verify.mjs) exercise those decisions against the built modules. A nonblank question
+starts one local attempt. If the first result is a source review, that attempt waits for confirmation, cancellation
+or interruption. If the first result asks the reader to clarify, displaying those choices completes the attempt.
+Choosing from them never counts a second submission. Clearing a view invalidates its buttons and setting.
 
 ## 3. Where to make a change
 
@@ -89,8 +103,8 @@ For event handling and browser counter compatibility, follow the [cross-reposito
 The local tests use a simulated page. Before publishing, test the rendered page with a keyboard and screen reader,
 at narrow widths and 200% text, with scripts off and with a missing optional module.
 
-At revision `74e3b28`, the seven built assets totalled **12,352 bytes** when compressed individually
-with Node.js 24.22.3 gzip. Use the build output to compare a new revision.
+With the setting and duplicate-click checks in place, the seven built assets totalled **12,795 bytes**
+when compressed individually with Node.js 24.22.3 gzip. Use the build output to compare a new revision.
 The [size check](scripts/verify.mjs) enforces 16 KiB for this source finder. That is an asset budget.
 Measure transfer size and input-to-paint times separately in an actual browser before release.
 

@@ -83,13 +83,14 @@ async function enableGuide() {
     if (!byId('guide').open) { input.value = ''; resetDecision() }
   })
   byId('choose').addEventListener('click', () => {
-    touch()
     const view = guide.ask(input.value)
+    if (!view) return
+    touch()
     input.value = ''
     display(view)
   })
   input.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing) byId('choose').click()
+    if (event.key === 'Enter' && !event.isComposing && !event.repeat) byId('choose').click()
   })
   byId('guide').hidden = false
 }

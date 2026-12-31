@@ -11,6 +11,10 @@ const help = {
   interpreter: 'You could ask “Could I have an interpreter to help with this conversation?”',
   company: 'You could say “Could you stay with me for a little while?”'
 }
+const settings = {
+  hearing: 'review hearing',
+  meeting: 'rights advice meeting'
+}
 const notices = {
   fallback: 'Try “review hearing” or “second medical opinion”, or browse the four sources.',
   urgent: 'If you are in immediate danger, ask nearby staff or local emergency services for help now. Gee cannot call for you.',
@@ -22,19 +26,23 @@ export function createGuide() {
   const counters = createAttemptCounters()
   const gate = createReviewGate(policy)
   let pending
+  let clarification
   let context = {}
 
   function dismiss(outcome = 'cancelled') {
     gate.clear()
     pending?.finish(outcome)
     pending = undefined
+    clarification = undefined
   }
 
-  function select(id) {
-    if (!pending) return null
+  function select(id, { forTopic, step } = {}) {
     if (Object.hasOwn(help, id)) {
-      context = { topic: id }
+      context = { topic: id, forTopic }
       dismiss('ready')
+      if (id === 'interpreter' && Object.hasOwn(settings, forTopic)) {
+        return { message: `You could ask “Could I have an interpreter for my ${settings[forTopic]}?”` }
+      }
       return { message: help[id] }
     }
     const choice = choices[id]
@@ -46,7 +54,7 @@ export function createGuide() {
         label: 'Show sources',
         run() {
           if (!gate.confirm(ticket, selection)) return null
-          context = { topic: id }
+          context = { topic: id, step }
           dismiss('ready')
           return { query: choice.query }
         }
@@ -54,21 +62,35 @@ export function createGuide() {
     }
   }
 
+  function clarify(result) {
+    // Showing choices completes the lookup. Only the active view can consume a choice.
+    dismiss('ready')
+    const current = Symbol()
+    clarification = current
+    const options = result.settings ?? result.topics
+    return {
+      message: result.settings ? 'Where do you need an interpreter?' : 'Which topic do you mean?',
+      actions: options.map(id => ({
+        label: result.settings
+          ? 'At my ' + settings[id]
+          : choices[id]?.label ?? (id === 'interpreter' ? 'Language support' : 'Someone to stay with me'),
+        run() {
+          if (clarification !== current) return null
+          clarification = undefined
+          return result.settings ? select('interpreter', { forTopic: id }) : select(id)
+        }
+      }))
+    }
+  }
+
   function ask(words) {
+    // Submit clears the input synchronously. A second click must preserve the first view.
+    if (typeof words !== 'string' || !words.trim()) return null
     dismiss()
     pending = counters.start()
     const result = route(words, context)
-    if (result.kind === 'prepared') return select(result.topics[0])
-    if (result.kind === 'clarify') {
-      const current = pending
-      return {
-        message: 'Which topic do you mean?',
-        actions: result.topics.map(id => ({
-          label: choices[id]?.label ?? (id === 'interpreter' ? 'Language support' : 'Someone to stay with me'),
-          run: () => pending === current ? select(id) : null
-        }))
-      }
-    }
+    if (result.kind === 'prepared') return select(result.topics[0], result)
+    if (result.kind === 'clarify') return clarify(result)
     context = { urgent: result.kind === 'urgent' }
     dismiss(result.kind === 'fallback' ? 'unavailable' : 'ready')
     return { message: notices[result.kind] ?? notices.fallback }
