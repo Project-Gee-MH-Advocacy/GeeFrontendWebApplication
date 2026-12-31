@@ -1,14 +1,17 @@
 # GeeFrontendWebApplication
 
-**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
-Run `bash scripts/build.sh` to verify both module digests and test the source finder.
-Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeFrontendWebApplication.md)
 
-**Find a source** is a local source finder for [ProjectGee.com](https://projectgee.com/rights/data-sources).
-Search four public B.C. records by name or number, narrow them to forms or legislation and open an official source.
-The published website has a larger library and a separate release process.
+**Find a source** searches four public B.C. records by name or number. Enter **Form 7 and Section 25**,
+choose **Forms**, then **All** to restore the pair. Search and topic review stay in the tab.
+The [website catalogue](https://projectgee.com/rights/data-sources) has a separate build and a larger collection.
 
 [Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) · [Review a change](#4-review-a-change)
+
+> **Local verification** · Run `bash scripts/build.sh` with Node.js 24 to verify the two modules and test the source finder.
+>
+> GitHub Actions is paused. Record the revision, commands and results in your review.
+> Keep Actions disabled until the owner explicitly resumes it.
 
 ## 1. Run locally
 
@@ -86,7 +89,8 @@ For event handling and browser counter compatibility, follow the [cross-reposito
 The local tests use a simulated page. Before publishing, test the rendered page with a keyboard and screen reader,
 at narrow widths and 200% text, with scripts off and with a missing optional module.
 
-The initial build contains seven assets, 10,912 bytes in total when compressed separately with Node.js 24 gzip.
+At revision `74e3b28`, the seven built assets totalled **12,352 bytes** when compressed individually
+with Node.js 24.22.3 gzip. Use the build output to compare a new revision.
 The [size check](scripts/verify.mjs) enforces 16 KiB for this source finder. That is an asset budget.
 Measure transfer size and input-to-paint times separately in an actual browser before release.
 
