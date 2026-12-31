@@ -1,5 +1,9 @@
 # GeeFrontendWebApplication
 
+**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
+Run `bash scripts/build.sh` to verify both module digests and test the source finder.
+Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+
 **Find a source** is a local source finder for [ProjectGee.com](https://projectgee.com/rights/data-sources).
 Search four public B.C. records by name or number, narrow them to forms or legislation and open an official source.
 The published website has a larger library and a separate release process.
