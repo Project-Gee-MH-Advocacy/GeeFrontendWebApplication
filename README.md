@@ -6,7 +6,8 @@
 choose **Forms**, then **All** to restore the pair. Search and topic review stay in the tab.
 The [website catalogue](https://projectgee.com/rights/data-sources) has a separate build and a larger collection.
 
-[Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) · [Review a change](#4-review-a-change)
+[Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) ·
+[Where to make a change](#3-where-to-make-a-change) · [Review a change](#4-review-a-change)
 
 > **Local verification** · Run `bash scripts/build.sh` with Node.js 24 to verify the two modules and test the source finder.
 >
