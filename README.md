@@ -9,7 +9,7 @@ The [website catalogue](https://projectgee.com/rights/data-sources) has a separa
 [Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) ·
 [Where to make a change](#3-where-to-make-a-change) · [Review a change](#4-review-a-change)
 
-> **Local verification** · Run `bash scripts/build.sh` with Node.js 24 to verify the two modules and test the source finder.
+> **Local verification** · Run `node --test test/*.test.mjs` with Node.js 24 for public search tests. The full build needs private module access.
 >
 > GitHub Actions is paused. Record the revision, commands and results in your review.
 > Keep Actions disabled until the owner explicitly resumes it.
@@ -17,7 +17,9 @@ The [website catalogue](https://projectgee.com/rights/data-sources) has a separa
 ## 1. Run locally
 
 Use Node.js 24 for development, Bash, Git and either `sha256sum` or `shasum`.
-The browser runs native HTML, CSS and JavaScript. There are no third-party runtime dependencies.
+Run `node --test test/*.test.mjs` from this checkout to test search without credentials.
+The full build needs Git read access to **GeeLargeLanguageModelPrompts** for the browser’s topic selector.
+Use your Git credential helper or the offline instructions below. Visitors need no GitHub account.
 
 ```bash
 bash scripts/build.sh
@@ -28,9 +30,11 @@ Open the loopback address printed by the server. Stop with Ctrl+C. The server lo
 into memory. Restart it after rebuilding. The generated `dist` directory can be removed between runs.
 The [HTML](index.html) also contains all four source links without JavaScript.
 
-The [build](scripts/build.sh) reads two public modules at the Git revisions in [modules.lock](modules.lock).
+The [build](scripts/build.sh) pins the private routing module and public privacy module in [modules.lock](modules.lock).
+Only `src/routing.mjs` and `src/privacy.mjs` cross into the site. The prompt catalogue stays private.
 It checks their SHA-256 digests, syntax, search behaviour, guide decisions and compressed size.
-For offline work, put the two module checkouts next to this repository and use the following from this root.
+For offline work, check out `GeeLargeLanguageModelPrompts` and `GeePrivacySafeguards` beside this repository
+at the revisions in the lock. Run this command from the frontend root.
 
 ```bash
 GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh
@@ -89,7 +93,7 @@ Choosing from them never counts a second submission. Clearing a view invalidates
 | Reference matching             | [Search](src/search.mjs)                                                                                  | Match the record type with its number.                    |
 | Focus, filters and clearing    | [Page](src/page.mjs)                                                                                      | Keep search and topic fields independent.                 |
 | Topic choices                  | [Local guide](src/guide.mjs)                                                                              | Translate known IDs to fixed searches.                    |
-| Ambiguity, urgency and privacy | [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Return local topics and decisions.                        |
+| Ambiguity, urgency and privacy | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) **Private** | Return local topics and decisions.                        |
 | Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | Validate a single-use choice and count the first outcome. |
 
 **Data boundary.** The topic codes are local to this source finder. Never send them to an application API.
