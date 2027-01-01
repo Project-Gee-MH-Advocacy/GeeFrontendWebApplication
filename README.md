@@ -1,6 +1,6 @@
 # GeeFrontendWebApplication
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeFrontendWebApplication.md)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeFrontendWebApplication.md)
 
 **Find a source** searches four public B.C. records by name or number. Enter **Form 7 and Section 25**,
 choose **Forms**, then **All** to restore the pair. Search and topic review stay in the tab.
@@ -121,4 +121,4 @@ Measure transfer size and input-to-paint times separately in an actual browser b
 | The build refuses an update   | Compare the changed module with the pinned revision. | Restore the reviewed lock and matching source, then rerun both suites. |
 
 Report issues here with a fictional phrase, expected source IDs and revision. Exclude personal details and browser histories.
-Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/standards).
+Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/documentation/standards).
