@@ -90,7 +90,13 @@ async function enableGuide() {
     display(view)
   })
   input.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing && !event.repeat) byId('choose').click()
+    if (event.key !== 'Enter' || event.isComposing) return
+    // The lookup focuses a new button. Do not also activate it with this Enter.
+    event.preventDefault()
+    if (!event.repeat) byId('choose').click()
+  })
+  byId('decisions').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.repeat) event.preventDefault()
   })
   byId('guide').hidden = false
 }
