@@ -74,12 +74,14 @@ The site makes no model calls. General information cannot determine the reader�
 
 ### What a reader can check
 
-| Try this in the topic guide | Expected behaviour |
-| --- | --- |
-| Ask **Form 7**, then click **Find a topic** again with the field empty | The original review stays open. **Show sources** still works once. |
-| Ask **Form 7 or Form 11?**, then cancel the choices | The clarification already counted as `ready`. Cancelling cannot change that outcome. |
-| Ask **An interpreter for my hearing or rights advice meeting?** | Pick a setting. Ask **Simpler** to keep that setting or **For my hearing** to switch to a hearing. |
-| Ask about an unrelated topic | The guide offers examples. Urgent guidance and **Find an advocate** stay available even with scripts off. |
+- **Try this in the topic guide** — Ask **Form 7**, then click **Find a topic** again with the field empty
+  - **Expected behaviour** — The original review stays open. **Show sources** still works once.
+- **Try this in the topic guide** — Ask **Form 7 or Form 11?**, then cancel the choices
+  - **Expected behaviour** — The clarification already counted as `ready`. Cancelling cannot change that outcome.
+- **Try this in the topic guide** — Ask **An interpreter for my hearing or rights advice meeting?**
+  - **Expected behaviour** — Pick a setting. Ask **Simpler** to keep that setting or **For my hearing** to switch to a hearing.
+- **Try this in the topic guide** — Ask about an unrelated topic
+  - **Expected behaviour** — The guide offers examples. Urgent guidance and **Find an advocate** stay available even with scripts off.
 
 [The guide checks](scripts/verify.mjs) exercise those decisions against the built modules. A nonblank question
 starts one local attempt. If the first result is a source review, that attempt waits for confirmation, cancellation
@@ -88,14 +90,24 @@ Choosing from them never counts a second submission. Clearing a view invalidates
 
 ## 3. Where to make a change
 
-| Behaviour                      | Owner                                                                                                     | Boundary                                                  |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Source title and outbound link | [HTML catalogue](index.html)                                                                              | Render plain links before running scripts.                |
-| Reference matching             | [Search](src/search.mjs)                                                                                  | Match the record type with its number.                    |
-| Focus, filters and clearing    | [Page](src/page.mjs)                                                                                      | Keep search and topic fields independent.                 |
-| Topic choices                  | [Local guide](src/guide.mjs)                                                                              | Translate known IDs to fixed searches.                    |
-| Ambiguity, urgency and privacy | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Return local topics and decisions.                        |
-| Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)       | Validate a single-use choice and count the first outcome. |
+- **Behaviour** — Source title and outbound link
+  - **Owner** — [HTML catalogue](index.html)
+  - **Boundary** — Render plain links before running scripts.
+- **Behaviour** — Reference matching
+  - **Owner** — [Search](src/search.mjs)
+  - **Boundary** — Match the record type with its number.
+- **Behaviour** — Focus, filters and clearing
+  - **Owner** — [Page](src/page.mjs)
+  - **Boundary** — Keep search and topic fields independent.
+- **Behaviour** — Topic choices
+  - **Owner** — [Local guide](src/guide.mjs)
+  - **Boundary** — Translate known IDs to fixed searches.
+- **Behaviour** — Ambiguity, urgency and privacy
+  - **Owner** — [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)
+  - **Boundary** — Return local topics and decisions.
+- **Behaviour** — Approval and counters
+  - **Owner** — [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)
+  - **Boundary** — Validate a single-use choice and count the first outcome.
 
 **Data boundary.** The topic codes are local to this source finder. Never send them to an application API.
 A topic edit revokes pending review. Page departure and 15 minutes of inactivity clear working state.
@@ -114,11 +126,15 @@ when compressed individually with Node.js 24.22.3 gzip. Use the build output to 
 The [size check](scripts/verify.mjs) enforces 16 KiB for this source finder. That is an asset budget.
 Measure transfer size and input-to-paint times separately in an actual browser before release.
 
-| Symptom                       | First check                                          | Recovery                                                               |
-| ----------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
-| A result disappears           | Check the active filter and record type.             | Choose All, then try the exact number.                                 |
-| Topic suggestions are missing | Check the module digests and JavaScript MIME types.  | Rebuild with reviewed inputs. Keep source links available.             |
-| The build refuses an update   | Compare the changed module with the pinned revision. | Restore the reviewed lock and matching source, then rerun both suites. |
+- **Symptom** — A result disappears
+  - **First check** — Check the active filter and record type.
+  - **Recovery** — Choose All, then try the exact number.
+- **Symptom** — Topic suggestions are missing
+  - **First check** — Check the module digests and JavaScript MIME types.
+  - **Recovery** — Rebuild with reviewed inputs. Keep source links available.
+- **Symptom** — The build refuses an update
+  - **First check** — Compare the changed module with the pinned revision.
+  - **Recovery** — Restore the reviewed lock and matching source, then rerun both suites.
 
 Report issues here with a fictional phrase, expected source IDs and revision. Exclude personal details and browser histories.
 Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/documentation/standards).
