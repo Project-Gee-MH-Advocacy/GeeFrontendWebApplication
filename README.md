@@ -1,6 +1,6 @@
 # GeeFrontendWebApplication
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeFrontendWebApplication.md)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeFrontendWebApplication.md)
 
 **Find a source** searches four public B.C. records by name or number. Enter **Form 7 and Section 25**,
 choose **Forms**, then **All** to restore the pair. Search and topic review stay in the tab.
@@ -9,7 +9,7 @@ The [website catalogue](https://projectgee.com/rights/data-sources) has a separa
 [Run locally](#1-run-locally) · [Follow a lookup](#2-follow-a-lookup) ·
 [Where to make a change](#3-where-to-make-a-change) · [Review a change](#4-review-a-change)
 
-> **Local verification** · Run `node --test test/*.test.mjs` with Node.js 24 for public search tests. The full build needs private module access.
+> **Local verification** · Run `node --test test/*.test.mjs` with Node.js 24 for public search tests.
 >
 > GitHub Actions is paused. Record the revision, commands and results in your review.
 > Keep Actions disabled until the owner explicitly resumes it.
@@ -18,9 +18,9 @@ The [website catalogue](https://projectgee.com/rights/data-sources) has a separa
 
 Use Node.js 24 for development, Bash, Git and either `sha256sum` or `shasum`.
 Run `node --test test/*.test.mjs` from this checkout to test search without credentials.
-The full build needs Git read access to two private repositories. **GeeLargeLanguageModelPrompts** supplies
+The full build uses two public repositories. **GeeLargeLanguageModelPrompts** supplies
 the browser’s topic selector and **GeePrivacySafeguards** supplies the confirmation and counting logic.
-Use your Git credential helper or the offline instructions below. Visitors need no GitHub account.
+Use the offline instructions below if you already have both checkouts.
 
 ```bash
 bash scripts/build.sh
@@ -31,8 +31,8 @@ Open the loopback address printed by the server. Stop with Ctrl+C. The server lo
 into memory. Restart it after rebuilding. The generated `dist` directory can be removed between runs.
 The [HTML](index.html) also contains all four source links without JavaScript.
 
-The [build](scripts/build.sh) pins both private modules in [modules.lock](modules.lock).
-Only `src/routing.mjs` and `src/privacy.mjs` cross into the site. The prompt catalogue stays private.
+The [build](scripts/build.sh) pins both browser modules in [modules.lock](modules.lock).
+Only `src/routing.mjs` and `src/privacy.mjs` cross into the site. The build leaves the prompt catalogue out of the site.
 It checks their SHA-256 digests, syntax, search behaviour, guide decisions and compressed size.
 For offline work, check out `GeeLargeLanguageModelPrompts` and `GeePrivacySafeguards` beside this repository
 at the revisions in the lock. Run this command from the frontend root.
@@ -94,8 +94,8 @@ Choosing from them never counts a second submission. Clearing a view invalidates
 | Reference matching             | [Search](src/search.mjs)                                                                                  | Match the record type with its number.                    |
 | Focus, filters and clearing    | [Page](src/page.mjs)                                                                                      | Keep search and topic fields independent.                 |
 | Topic choices                  | [Local guide](src/guide.mjs)                                                                              | Translate known IDs to fixed searches.                    |
-| Ambiguity, urgency and privacy | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) **Private** | Return local topics and decisions.                        |
-| Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) **Private**       | Validate a single-use choice and count the first outcome. |
+| Ambiguity, urgency and privacy | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Return local topics and decisions.                        |
+| Approval and counters          | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)       | Validate a single-use choice and count the first outcome. |
 
 **Data boundary.** The topic codes are local to this source finder. Never send them to an application API.
 A topic edit revokes pending review. Page departure and 15 minutes of inactivity clear working state.
@@ -121,4 +121,4 @@ Measure transfer size and input-to-paint times separately in an actual browser b
 | The build refuses an update   | Compare the changed module with the pinned revision. | Restore the reviewed lock and matching source, then rerun both suites. |
 
 Report issues here with a fictional phrase, expected source IDs and revision. Exclude personal details and browser histories.
-Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/standards).
+Follow the [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/tree/main/documentation/standards).
